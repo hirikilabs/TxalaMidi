@@ -3,6 +3,8 @@
 #include "txala.h"
 #include <FunctionalInterrupt.h>
 
+extern uint8_t splash_bitmap[];
+
 static uint8_t right_flag, left_flag, pressed_flag;
 static gui_selected_t selected;
 static unsigned long lastButton;
@@ -97,10 +99,11 @@ void gui_pressed_action() { pressed_flag = false; }
 // shows splash screen
 void gui_splash(U8G2 *screen) {
   screen->clearBuffer();
-  screen->setFont(FONT_TITLE);
-  screen->drawStr(35, 20, "TxalaMidi");
-  screen->setFont(FONT_SMALL);
-  screen->drawStr(40, 40, "Ver. 0.1");
+  // screen->setFont(FONT_TITLE);
+  // screen->drawStr(35, 20, "TxalaMidi");
+  // screen->setFont(FONT_SMALL);
+  // screen->drawStr(40, 40, "Ver. 0.1");
+  screen->drawBitmap(0, 0, 16, 64, splash_bitmap);
   screen->sendBuffer();
 }
 
