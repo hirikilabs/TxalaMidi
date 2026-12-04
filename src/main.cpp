@@ -240,7 +240,7 @@ void setup() {
   SPI.begin(OLED_CLK, -1, OLED_MOSI);
   gui_init(&u8g2);
   gui_splash(&u8g2);
-  delay(1000);
+  delay(2000);
 
   // ADC
   Wire.begin(I2C_SDA, I2C_SCL);
@@ -260,8 +260,8 @@ void setup() {
   tinyusb_enable_interface(USB_INTERFACE_MIDI, TUD_MIDI_DESC_LEN,
                            midi_usb_load_descriptor);
   USB.begin();
-  while (!Serial && millis() < 5000)
-    delay(10);
+  // while (!Serial && millis() < 5000)
+  // delay(10);
 
   // saved configuration and initial values
   config_data_t c;
