@@ -30,6 +30,13 @@ TinyLED<LED_PIN, 1, ORDER_RGB> led;
 Adafruit_ADS7830 ad7830;
 U8G2_SSD1306_128X64_NONAME_F_4W_HW_SPI u8g2(U8G2_R0, OLED_CS, OLED_DC,
                                             OLED_RST);
+
+// Interrupt routines
+void IRAM_ATTR panic_button_isr() {
+  // panic button pressed, kill all midi notes
+  midi_usb_cc_change(midi_data.channel, CC_ALL_OFF, 0);
+}
+
 ////////// MAIN TASKS ///////////
 
 // read MIDI messages (TODO)
@@ -241,6 +248,10 @@ void setup() {
   gui_init(&u8g2);
   gui_splash(&u8g2);
   delay(2000);
+
+  // Panic button
+  pinMode(PANIC_PIN, INPUT_PULLUP);
+  attachInterrupt(PANIC_PIN, panic_button_isr, FALLING);
 
   // ADC
   Wire.begin(I2C_SDA, I2C_SCL);
