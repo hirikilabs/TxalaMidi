@@ -136,6 +136,14 @@ void midi_usb_note_off(uint8_t channel, uint8_t pitch, uint8_t velocity) {
   }
 }
 
+// sends a Midi aftertouch off event
+void midi_usb_aftertouch(uint8_t channel, uint8_t pitch, uint8_t velocity) {
+  if (tud_midi_mounted()) {
+    uint8_t after[3] = {(uint8_t)(AFTERTOUCH | channel), pitch, velocity};
+    tud_midi_stream_write(0, after, 3);
+  }
+}
+
 // sends a Midi CC change event
 void midi_usb_cc_change(uint8_t channel, uint8_t control, uint8_t value) {
   if (tud_midi_mounted()) {

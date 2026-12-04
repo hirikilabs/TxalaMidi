@@ -7,6 +7,7 @@
 // Basic MIDI Messages
 #define NOTE_OFF 0x80
 #define NOTE_ON 0x90
+#define AFTERTOUCH 0xA0
 #define MIDI_CC 0xB0
 
 // scale names
@@ -54,6 +55,7 @@ void midi_usb_event_callback(void *arg, esp_event_base_t event_base,
                              int32_t event_id, void *event_data);
 void midi_usb_note_on(uint8_t channel, uint8_t pitch, uint8_t velocity);
 void midi_usb_note_off(uint8_t channel, uint8_t pitch, uint8_t velocity);
+void midi_usb_aftertouch(uint8_t channel, uint8_t pitch, uint8_t velocity);
 void midi_usb_cc_change(uint8_t channel, uint8_t control, uint8_t value);
 
 #endif
