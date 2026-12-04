@@ -1,7 +1,6 @@
 #include "gui.h"
 #include "midi.h"
 #include "txala.h"
-#include <FunctionalInterrupt.h>
 
 extern uint8_t splash_bitmap[];
 
