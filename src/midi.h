@@ -9,6 +9,7 @@
 #define NOTE_ON 0x90
 #define AFTERTOUCH 0xA0
 #define MIDI_CC 0xB0
+#define CC_ALL_OFF 0x7B
 
 // scale names
 #define SCALE_CHROMATIC 0
