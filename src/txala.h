@@ -11,6 +11,9 @@
 #define ENC_B 5
 #define ENC_SW 6
 
+#define PANIC_PIN 4
+#define PEDAL_PIN 13
+
 #define OLED_CLK 7
 #define OLED_MOSI 8
 #define OLED_DC 9
